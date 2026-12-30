@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>日月潭夜行軍｜2027 跨年 2 天 1 夜互動式攻略</title>
+<style>
+  :root {
+    --bg: #F6F3EC;
+    --card: #FFFFFF;
+    --lake: #173B47;
+    --lake-mid: #286173;
+    --sun: #E6A93B;
+    --coral: #D45D3A;
+    --tea: #2F6F4E;
+    --ink: #1C2326;
+    --muted: #616D72;
+    --border: #E0DBD0;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    padding-bottom: 48px;
+  }
+
+  /* Sticky header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(23, 59, 71, 0.96);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    padding: 14px 16px 10px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.16);
+  }
+  .header-top {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .brand-badge {
+    background: var(--sun);
+    color: var(--lake);
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 99px;
+  }
+  .tabs {
+    max-width: 980px;
+    margin: 10px auto 0;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 0 0 auto;
+    border: 1px solid rgba(255,255,255,0.22);
+    background: rgba(255,255,255,0.08);
+    color: #E8F0F2;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 99px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .tab-btn.active {
+    background: var(--sun);
+    color: var(--lake);
+    border-color: var(--sun);
+    font-weight: 800;
+  }
+
+  main {
+    max-width: 980px;
+    margin: 16px auto 0;
+    padding: 0 14px;
+  }
+
+  /* Panels */
+  .panel { display: none; animation: fadeSlide 0.35s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SVG Stage */
+  .svg-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 24px rgba(23,59,71,0.08);
+    margin-bottom: 14px;
+  }
+  .svg-card svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Info Cards */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 14px rgba(23,59,71,0.05);
+  }
+  .card h2 {
+    font-size: 18px;
+    color: var(--lake);
+    margin-bottom: 6px;
+  }
+  .card p.sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  /* Plan toggle pills */
+  .plan-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .plan-pill {
+    border: 2px solid var(--border);
+    background: var(--card);
+    border-radius: 14px;
+    padding: 12px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .plan-pill strong {
+    display: block;
+    font-size: 15px;
+    color: var(--lake);
+    margin-bottom: 3px;
+  }
+  .plan-pill span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .plan-pill.active-a {
+    border-color: var(--lake-mid);
+    background: #ECF5F8;
+  }
+  .plan-pill.active-b {
+    border-color: var(--coral);
+    background: #FDF1EC;
+  }
+
+  /* Interactive spot buttons */
+  .spot-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .spot-chip {
+    border: 1px solid var(--border);
+    background: #FAF8F4;
+    color: var(--lake);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .spot-chip.active {
+    background: var(--lake);
+    color: #fff;
+    border-color: var(--lake);
+  }
+
+  /* Timeline list */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .t-item {
+    display: grid;
+    grid-template-columns: 84px 1fr;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 12px;
+    background: #FAF8F4;
+    border-left: 4px solid var(--lake-mid);
+  }
+  .t-item.coral { border-left-color: var(--coral); background: #FDF6F3; }
+  .t-item.tea { border-left-color: var(--tea); background: #F2F8F4; }
+  .t-time {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--lake);
+  }
+  .t-body strong { display: block; font-size: 15px; margin-bottom: 2px; }
+  .t-body p { font-size: 13px; color: var(--muted); }
+
+  /* Checklist */
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 10px;
+    cursor: pointer;
+    background: #fff;
+    transition: background 0.2s;
+  }
+  .check-item.checked {
+    background: #EEF7F2;
+    border-color: var(--tea);
+  }
+  .check-box {
+    flex: 0 0 26px;
+    width: 26px;
+    height: 26px;
+    margin-top: 2px;
+  }
+  .check-path {
+    stroke-dasharray: 40;
+    stroke-dashoffset: 40;
+    transition: stroke-dashoffset 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .check-item.checked .check-path {
+    stroke-dashoffset: 0;
+  }
+  .check-item strong { display: block; font-size: 15px; }
+  .check-item span { font-size: 13px; color: var(--muted); }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-left: 6px;
+    background: var(--sun);
+    color: var(--lake);
+    vertical-align: middle;
+  }
+  .tag.coral { background: var(--coral); color: #fff; }
+  .tag.tea { background: var(--tea); color: #fff; }
+
+  /* SVG Animations */
+  @keyframes drawLine { to { stroke-dashoffset: 0; } }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.45; }
+    50% { transform: scale(1.18); opacity: 0.75; }
+  }
+  @keyframes drift {
+    0%, 100% { transform: translateX(-10px); }
+    50% { transform: translateX(10px); }
+  }
+  @keyframes wave {
+    0%, 100% { transform: translateX(-8px); }
+    50% { transform: translateX(8px); }
+  }
+  @keyframes sunRise {
+    from { transform: translateY(36px); opacity: 0.4; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .anim-draw {
+    stroke-dasharray: 900;
+    stroke-dashoffset: 900;
+    animation: drawLine 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .anim-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pulse 2.6s ease-in-out infinite;
+  }
+  .anim-drift { animation: drift 8s ease-in-out infinite; }
+  .anim-wave { animation: wave 5s ease-in-out infinite; }
+  .anim-sunrise {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sunRise 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .map-node { cursor: pointer; }
+  .map-node circle.core { transition: r 0.25s ease, fill 0.25s ease; }
+
+  .hint-bar {
+    background: #FFF7E6;
+    border: 1px solid #F0D293;
+    color: #7A5208;
+    font-size: 13px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+  }
+  .btn-primary {
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+    background: var(--lake);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="brand">
+      日月潭夜行軍
+      <span class="brand-badge">2027 跨年</span>
+    </div>
+    <div style="font-size:12px;color:#CFE2E8;">12/31 23:00 台北出發</div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button class="tab-btn active" data-tab="overview">總覽比較</button>
+    <button class="tab-btn" data-tab="day1">Day 1 環湖</button>
+    <button class="tab-btn" data-tab="day2">Day 2 返程</button>
+    <button class="tab-btn" data-tab="tips">行前檢核</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ==================== TAB 1: OVERVIEW & PLAN SWITCH ==================== -->
+  <section id="panel-overview" class="panel active">
+    <div class="svg-card">
+      <svg viewBox="0 0 800 320" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#173B47" />
+            <stop offset="58%" stop-color="#356876" />
+            <stop offset="100%" stop-color="#F0C782" />
+          </linearGradient>
+          <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2B6777" />
+            <stop offset="100%" stop-color="#14323D" />
+          </linearGradient>
+        </defs>
+        <rect width="800" height="320" fill="url(#sky)" />
+        <g class="anim-sunrise">
+          <circle class="anim-pulse" cx="400" cy="175" r="78" fill="#E6A93B" opacity="0.32" />
+          <circle cx="400" cy="175" r="46" fill="#FFE8A3" />
+        </g>
+        <path d="M0 210 Q180 130 350 185 T680 155 T800 190 L800 230 L0 230 Z" fill="#1F4A56" opacity="0.82" />
+        <path class="anim-drift" d="M-20 198 Q180 170 390 192 T820 185 L820 220 L-20 220 Z" fill="#FFFFFF" opacity="0.16" />
+        <rect x="0" y="216" width="800" height="104" fill="url(#water)" />
+        <path class="anim-wave" d="M120 245 Q240 238 360 245 T600 245" fill="none" stroke="#FFE8A3" stroke-width="2" opacity="0.4" />
+        <path class="anim-wave" d="M260 268 Q360 262 460 268 T660 268" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.22" />
+        <text x="400" y="72" text-anchor="middle" fill="#FFFFFF" font-size="32" font-weight="800" letter-spacing="2">台北 → 台中 → 日月潭</text>
+        <text x="400" y="106" text-anchor="middle" fill="#FFE8A3" font-size="16" font-weight="600">點選下方方案，立即觀看路線動畫與差異</text>
+      </svg>
+    </div>
+
+    <div class="hint-bar">💡 點選「方案 A」或「方案 B」，路線圖動畫與行程重點會即時切換！</div>
+
+    <div class="plan-switch">
+      <button class="plan-pill active-a" id="pick-a">
+        <strong>方案 A｜輕鬆安全版</strong>
+        <span>夜車 → 好行 6670B → 當地租車</span>
+      </button>
+      <button class="plan-pill" id="pick-b">
+        <strong>方案 B｜熱血曙光版</strong>
+        <span>夜車 → 台中 24H 租油車 → 衝日出</span>
+      </button>
+    </div>
+
+    <!-- Interactive Route SVG -->
+    <div class="svg-card">
+      <svg id="route-svg" viewBox="0 0 800 250" xmlns="http://www.w3.org/2000/svg">
+        <rect width="800" height="250" fill="#FAF8F3" />
+        <text id="route-title" x="30" y="36" fill="#173B47" font-size="18" font-weight="800">方案 A 接駁路線：先搭客運休息，天亮再搭台灣好行</text>
+
+        <!-- Base line -->
+        <path d="M 90 135 L 330 135 Q 480 135 580 110 L 700 105" fill="none" stroke="#DDD6C9" stroke-width="6" stroke-linecap="round" />
+        <!-- Animated Active Path -->
+        <path id="route-path" class="anim-draw" d="M 90 135 L 330 135 Q 480 135 580 110 L 700 105" fill="none" stroke="#286173" stroke-width="6" stroke-linecap="round" />
+
+        <!-- Node 1: Taipei -->
+        <circle cx="90" cy="135" r="14" fill="#173B47" stroke="#fff" stroke-width="3" />
+        <text x="90" y="172" text-anchor="middle" fill="#1C2326" font-size="15" font-weight="700">臺北轉運站</text>
+        <text x="90" y="192" text-anchor="middle" fill="#616D72" font-size="12">12/31 23:00</text>
+
+        <!-- Node 2: Taichung -->
+        <circle cx="330" cy="135" r="14" fill="#E6A93B" stroke="#fff" stroke-width="3" />
+        <text x="330" y="172" text-anchor="middle" fill="#1C2326" font-size="15" font-weight="700">臺中火車站</text>
+        <text id="route-tc-sub" x="330" y="192" text-anchor="middle" fill="#286173" font-size="12" font-weight="700">01:30 抵達・休息至 07:00</text>
+
+        <!-- Node 3: Mid -->
+        <circle id="route-mid-dot" cx="545" cy="118" r="12" fill="#286173" stroke="#fff" stroke-width="3" />
+        <text id="route-mid-title" x="545" y="156" text-anchor="middle" fill="#1C2326" font-size="14" font-weight="700">干城站</text>
+        <text id="route-mid-sub" x="545" y="176" text-anchor="middle" fill="#616D72" font-size="12">07:20 好行 6670B</text>
+
+        <!-- Node 4: Sun Moon Lake -->
+        <circle id="route-end-dot" cx="700" cy="105" r="16" fill="#2F6F4E" stroke="#fff" stroke-width="3" />
+        <text id="route-end-title" x="700" y="146" text-anchor="middle" fill="#1C2326" font-size="15" font-weight="700">水社商場</text>
+        <text id="route-end-sub" x="700" y="166" text-anchor="middle" fill="#2F6F4E" font-size="12" font-weight="700">08:40 抵達租車</text>
+
+        <!-- Moving indicator pill -->
+        <g id="route-badge">
+          <rect x="30" y="210" width="740" height="28" rx="8" fill="#ECF5F8" />
+          <text id="route-badge-text" x="400" y="229" text-anchor="middle" fill="#173B47" font-size="13" font-weight="700">優點：免去跨年夜半夜低溫騎山路的風險與疲勞，精神較好！</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="card" id="plan-detail-card">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: DAY 1 INTERACTIVE MAP ==================== -->
+  <section id="panel-day1" class="panel">
+    <div class="hint-bar">👆 直接點選「地圖上的圓點」或「下方景點按鈕」，查看 Day 1 環湖時程與亮點。</div>
+
+    <div class="svg-card">
+      <svg viewBox="0 0 800 380" xmlns="http://www.w3.org/2000/svg">
+        <rect width="800" height="380" fill="#EEF4F2" />
+        <!-- Stylized Sun Moon Lake shape -->
+        <path d="M 270 140 C 310 85, 450 85, 510 140 C 570 195, 585 260, 505 295 C 430 328, 355 265, 315 245 C 250 220, 225 190, 270 140 Z" fill="#3B8299" opacity="0.28" stroke="#286173" stroke-width="3" />
+        <path d="M 285 150 C 325 100, 445 100, 495 148 C 545 195, 555 250, 495 280 C 430 310, 365 255, 325 235 C 270 212, 245 192, 285 150 Z" fill="#286173" opacity="0.65" />
+        <text x="415" y="205" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="700" opacity="0.8">日月潭</text>
+
+        <!-- Ring road -->
+        <path class="anim-draw" d="M 225 155 Q 320 70 460 95 Q 585 120 570 245 Q 545 330 410 305 Q 250 285 225 155 Z" fill="none" stroke="#E6A93B" stroke-width="4" stroke-dasharray="9 6" />
+
+        <!-- Interactive Nodes -->
+        <g class="map-node" data-spot="sunrise">
+          <circle class="anim-pulse" cx="620" cy="80" r="18" fill="#D45D3A" opacity="0.35" />
+          <circle class="core" cx="620" cy="80" r="11" fill="#D45D3A" stroke="#fff" stroke-width="3" />
+          <text x="642" y="85" fill="#1C2326" font-size="13" font-weight="800">金龍山 / 朝霧</text>
+        </g>
+
+        <g class="map-node" data-spot="shuishe">
+          <circle class="core" cx="305" cy="108" r="13" fill="#173B47" stroke="#fff" stroke-width="3" />
+          <text x="290" y="86" text-anchor="middle" fill="#1C2326" font-size="13" font-weight="800">水社商場</text>
+        </g>
+
+        <g class="map-node" data-spot="xiangshan">
+          <circle class="core" cx="235" cy="215" r="11" fill="#286173" stroke="#fff" stroke-width="3" />
+          <text x="168" y="220" text-anchor="middle" fill="#1C2326" font-size="13" font-weight="800">向山遊客中心</text>
+        </g>
+
+        <g class="map-node" data-spot="xuanguang">
+          <circle class="core" cx="385" cy="296" r="11" fill="#286173" stroke="#fff" stroke-width="3" />
+          <text x="385" y="330" text-anchor="middle" fill="#1C2326" font-size="13" font-weight="800">玄光寺</text>
+        </g>
+
+        <g class="map-node" data-spot="itathao">
+          <circle class="core" cx="558" cy="260" r="11" fill="#286173" stroke="#fff" stroke-width="3" />
+          <text x="635" y="265" text-anchor="middle" fill="#1C2326" font-size="13" font-weight="800">伊達邵老街</text>
+        </g>
+
+        <g class="map-node" data-spot="wenwu">
+          <circle class="core" cx="485" cy="105" r="11" fill="#286173" stroke="#fff" stroke-width="3" />
+          <text x="485" y="82" text-anchor="middle" fill="#1C2326" font-size="13" font-weight="800">文武廟</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="spot-chips" id="spot-chips">
+      <button class="spot-chip" data-spot="sunrise">05:30 曙光</button>
+      <button class="spot-chip active" data-spot="shuishe">08:40 水社</button>
+      <button class="spot-chip" data-spot="xiangshan">10:30 向山</button>
+      <button class="spot-chip" data-spot="itathao">12:30 伊達邵</button>
+      <button class="spot-chip" data-spot="xuanguang">15:00 玄光寺</button>
+      <button class="spot-chip" data-spot="wenwu">17:00 文武廟</button>
+    </div>
+
+    <div class="card" id="spot-detail" style="margin-top:12px;">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: DAY 2 ==================== -->
+  <section id="panel-day2" class="panel">
+    <div class="svg-card">
+      <svg viewBox="0 0 800 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="800" height="220" fill="#F2F7F4" />
+        <path class="anim-draw" d="M 100 130 Q 280 50 400 110 T 700 120" fill="none" stroke="#2F6F4E" stroke-width="5" stroke-linecap="round" />
+        <circle cx="100" cy="130" r="14" fill="#173B47" stroke="#fff" stroke-width="3" />
+        <text x="100" y="168" text-anchor="middle" font-size="15" font-weight="700" fill="#1C2326">慈恩塔</text>
+        <text x="100" y="188" text-anchor="middle" font-size="12" fill="#616D72">09:00 海拔 1,000m</text>
+
+        <circle cx="400" cy="110" r="14" fill="#2F6F4E" stroke="#fff" stroke-width="3" />
+        <text x="400" y="148" text-anchor="middle" font-size="15" font-weight="700" fill="#1C2326">鹿篙咖啡莊園</text>
+        <text x="400" y="168" text-anchor="middle" font-size="12" fill="#616D72">11:30 茶園山景咖啡</text>
+
+        <circle cx="700" cy="120" r="14" fill="#D45D3A" stroke="#fff" stroke-width="3" />
+        <text x="700" y="158" text-anchor="middle" font-size="15" font-weight="700" fill="#1C2326">返程台北</text>
+        <text x="700" y="178" text-anchor="middle" font-size="12" fill="#616D72">14:00 後分流返程</text>
+      </svg>
+    </div>
+
+    <div class="card">
+      <h2>Day 2（1/2）悠閒收尾與返程</h2>
+      <div class="timeline" style="margin-top:10px;">
+        <div class="t-item tea">
+          <div class="t-time">09:00–11:00</div>
+          <div class="t-body">
+            <strong>慈恩塔（4.6★）</strong>
+            <p>步行 570 公尺林蔭步道，登上九層高塔（海拔 1,000 公尺），俯瞰日月潭全景與遠山。</p>
+          </div>
+        </div>
+        <div class="t-item tea">
+          <div class="t-time">11:30–13:30</div>
+          <div class="t-body">
+            <strong>鹿篙咖啡莊園（4.2★）</strong>
+            <p>魚池山丘茶園秘境，大片落地窗與露台，點杯手沖咖啡與甜點為旅程收尾。</p>
+          </div>
+        </div>
+        <div class="t-item">
+          <div class="t-time">14:00 後</div>
+          <div class="t-body">
+            <strong>方案 A 返程</strong>
+            <p>水社還車 → 台灣好行 6670 至高鐵臺中站／台中車站 → 轉乘返北（建議提早候車）。</p>
+          </div>
+        </div>
+        <div class="t-item coral">
+          <div class="t-time">14:00 後</div>
+          <div class="t-body">
+            <strong>方案 B 返程</strong>
+            <p>沿台 21 線接台 14 線騎回台中火車站還車（約 1.5–2 小時）→ 轉乘台鐵／高鐵／客運回台北。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: CHECKLIST ==================== -->
+  <section id="panel-tips" class="panel">
+    <div class="card">
+      <h2>跨年夜出發前檢核清單</h2>
+      <p class="sub">點選每個項目即可打勾，確認準備進度（<span id="check-count">0</span> / 4）</p>
+
+      <div class="check-item" data-idx="0">
+        <svg class="check-box" viewBox="0 0 26 26">
+          <rect x="2" y="2" width="22" height="22" rx="6" fill="#FAF8F4" stroke="#2F6F4E" stroke-width="2" />
+          <path class="check-path" d="M6 13 L11 18 L20 8" fill="none" stroke="#2F6F4E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div>
+          <strong>保暖與防風裝備</strong>
+          <span>防風外套、保暖手套、圍脖與暖暖包，清晨山區極冷。</span>
+        </div>
+      </div>
+
+      <div class="check-item" data-idx="1">
+        <svg class="check-box" viewBox="0 0 26 26">
+          <rect x="2" y="2" width="22" height="22" rx="6" fill="#FAF8F4" stroke="#2F6F4E" stroke-width="2" />
+          <path class="check-path" d="M6 13 L11 18 L20 8" fill="none" stroke="#2F6F4E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div>
+          <strong>台北—台中夜間客運車票</strong>
+          <span>提前於統聯（1619）或國光（1826/1827）官網 App 購票。</span>
+        </div>
+      </div>
+
+      <div class="check-item" data-idx="2">
+        <svg class="check-box" viewBox="0 0 26 26">
+          <rect x="2" y="2" width="22" height="22" rx="6" fill="#FAF8F4" stroke="#2F6F4E" stroke-width="2" />
+          <path class="check-path" d="M6 13 L11 18 L20 8" fill="none" stroke="#2F6F4E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div>
+          <strong>住宿與 24H 無人租車預約</strong>
+          <span>若選方案 B 務必預約「燃油機車（GP125／勁豪 125）」並完成 LINE 驗證。</span>
+        </div>
+      </div>
+
+      <div class="check-item" data-idx="3">
+        <svg class="check-box" viewBox="0 0 26 26">
+          <rect x="2" y="2" width="22" height="22" rx="6" fill="#FAF8F4" stroke="#2F6F4E" stroke-width="2" />
+          <path class="check-path" d="M6 13 L11 18 L20 8" fill="none" stroke="#2F6F4E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div>
+          <strong>充分補眠・切勿疲勞夜騎</strong>
+          <span>山路彎道多且清晨易起霧，務必在客運上睡飽再出發。</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  // Tab switching
+  const tabBtns = document.querySelectorAll(".tab-btn");
+  const panels = document.querySelectorAll(".panel");
+  tabBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.tab;
+      tabBtns.forEach(b => b.classList.toggle("active", b === btn));
+      panels.forEach(p => p.classList.toggle("active", p.id === `panel-${target}`));
+    });
+  });
+
+  // Plan A / B interactive data
+  const PLANS = {
+    a: {
+      title: "方案 A 接駁路線：先搭客運休息，天亮再搭台灣好行",
+      color: "#286173",
+      tcSub: "01:30 抵達・休息至 07:00",
+      midTitle: "干城站",
+      midSub: "07:20 好行 6670B",
+      endTitle: "水社商場",
+      endSub: "08:40 抵達租車",
+      badgeBg: "#ECF5F8",
+      badgeText: "優點：免去跨年夜半夜低溫騎山路的風險與疲勞，精神較好！",
+      html: `
+        <h2>方案 A｜輕鬆安全版 <span class="tag">推薦</span></h2>
+        <p class="sub">適合不想半夜低溫騎長途山路、希望精神飽滿玩整天的旅人。</p>
+        <div class="timeline">
+          <div class="t-item"><div class="t-time">12/31 23:00</div><div class="t-body"><strong>臺北轉運站出發</strong><p>搭統聯 1619、國光 1826／1827 等夜間班次至台中。</p></div></div>
+          <div class="t-item"><div class="t-time">01:30–07:00</div><div class="t-body"><strong>台中車站周邊休息</strong><p>24 小時網咖、漫咖或青旅小睡補眠、吃宵夜早餐。</p></div></div>
+          <div class="t-item tea"><div class="t-time">07:20–08:40</div><div class="t-body"><strong>台灣好行 6670B 直達線</strong><p>南投客運干城站出發，直達水社商場後當地租機車環湖。</p></div></div>
+        </div>
+      `
+    },
+    b: {
+      title: "方案 B 接駁路線：台中 24H 無人租油車，直衝元旦曙光",
+      color: "#D45D3A",
+      tcSub: "ZOCHA 24H 無人自助取車",
+      midTitle: "台14 → 台21",
+      midSub: "03:30 夜騎約 1.5–2h",
+      endTitle: "金龍山／朝霧",
+      endSub: "05:30 卡位迎日出",
+      badgeBg: "#FDF1EC",
+      badgeText: "關鍵提醒：務必預約燃油機車（GP125／勁豪 125），避免低溫山路電動車沒電！",
+      html: `
+        <h2>方案 B｜熱血衝元旦曙光版 <span class="tag coral">需夜騎</span></h2>
+        <p class="sub">適合體力充足、想親眼迎接 2027/1/1 第一道曙光與雲海的人。</p>
+        <div class="timeline">
+          <div class="t-item coral"><div class="t-time">12/31 23:00</div><div class="t-body"><strong>臺北轉運站出發</strong><p>在客運上充分補眠，約 01:30–02:00 抵達台中火車站。</p></div></div>
+          <div class="t-item coral"><div class="t-time">02:00–03:30</div><div class="t-body"><strong>ZOCHA 台中站前店取車</strong><p>提前完成線上預約與 LINE 驗證，自助領取 125cc 燃油機車。</p></div></div>
+          <div class="t-item coral"><div class="t-time">03:30–05:30</div><div class="t-body"><strong>直奔金龍山二亭／朝霧碼頭</strong><p>騎台 14 接台 21 線直上魚池，天亮前卡位欣賞低海拔雲海日出。</p></div></div>
+        </div>
+      `
+    }
+  };
+
+  function selectPlan(key) {
+    const p = PLANS[key];
+    document.getElementById("pick-a").className = "plan-pill" + (key === "a" ? " active-a" : "");
+    document.getElementById("pick-b").className = "plan-pill" + (key === "b" ? " active-b" : "");
+    document.getElementById("route-title").textContent = p.title;
+    const path = document.getElementById("route-path");
+    path.setAttribute("stroke", p.color);
+    path.classList.remove("anim-draw");
+    void path.getBoundingClientRect();
+    path.classList.add("anim-draw");
+
+    document.getElementById("route-tc-sub").textContent = p.tcSub;
+    document.getElementById("route-tc-sub").setAttribute("fill", p.color);
+    document.getElementById("route-mid-dot").setAttribute("fill", p.color);
+    document.getElementById("route-mid-title").textContent = p.midTitle;
+    document.getElementById("route-mid-sub").textContent = p.midSub;
+    document.getElementById("route-end-title").textContent = p.endTitle;
+    document.getElementById("route-end-sub").textContent = p.endSub;
+    document.getElementById("route-badge").querySelector("rect").setAttribute("fill", p.badgeBg);
+    document.getElementById("route-badge-text").textContent = p.badgeText;
+    document.getElementById("plan-detail-card").innerHTML = p.html;
+  }
+
+  document.getElementById("pick-a").addEventListener("click", () => selectPlan("a"));
+  document.getElementById("pick-b").addEventListener("click", () => selectPlan("b"));
+  selectPlan("a");
+
+  // Day 1 Interactive Map Spots
+  const SPOTS = {
+    sunrise: {
+      title: "金龍山二亭（4.5★）／朝霧碼頭",
+      time: "05:30 – 07:30｜方案 B 專屬",
+      tag: "元旦曙光",
+      desc: "騎車上山推薦衝魚池「金龍山二亭」看低海拔雲海與晨曦；想看湖景日出則選「朝霧碼頭」，清晨常有夢幻水霧。"
+    },
+    shuishe: {
+      title: "水社綜合商場（4.1★）",
+      time: "08:40 – 10:00｜集合與租車",
+      tag: "轉運核心",
+      desc: "台灣好行約 08:40 抵達，內有 7-11 與置物櫃。在商場旁租好機車、寄放行李後，順道至水社碼頭吃早餐看晨景。"
+    },
+    xiangshan: {
+      title: "向山遊客中心（4.5★）",
+      time: "10:30 – 12:00｜建築美學",
+      tag: "必拍地標",
+      desc: "日本建築師團紀彥設計，流線型清水模與無邊際水池將湖光山色框成一幅畫，適合拍照與喝杯咖啡放空。"
+    },
+    itathao: {
+      title: "伊達邵商店街（4.2★）",
+      time: "12:30 – 14:30｜午餐美食",
+      tag: "小吃集中",
+      desc: "日月潭美食最密集的南岸聚落，推薦高麗菜包、飯飯雞翅、小米麻糬、炒山豬肉與在地紅玉 18 號紅茶。"
+    },
+    xuanguang: {
+      title: "日月潭玄光寺（4.3★）",
+      time: "15:00 – 16:30｜湖心高點",
+      tag: "經典必訪",
+      desc: "可俯瞰拉魯島與日潭、月潭交界處開闊視野，順便到碼頭買顆著名的阿婆香菇茶葉蛋。"
+    },
+    wenwu: {
+      title: "日月潭文武廟（4.7★）",
+      time: "17:00 – 18:00｜夕陽祈福",
+      tag: "金色夕陽",
+      desc: "位於北岸山腰，居高臨下欣賞夕陽灑在潭面的金色光影。入夜後入住水社商圈或伊達邵民宿補眠。"
+    }
+  };
+
+  function selectSpot(key) {
+    const s = SPOTS[key];
+    document.querySelectorAll(".spot-chip").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.spot === key);
+    });
+    document.querySelectorAll(".map-node").forEach(node => {
+      const core = node.querySelector(".core");
+      if (node.dataset.spot === key) {
+        core.setAttribute("r", "15");
+        core.setAttribute("fill", "#D45D3A");
+      } else {
+        core.setAttribute("r", node.dataset.spot === "shuishe" ? "13" : "11");
+        core.setAttribute("fill", node.dataset.spot === "sunrise" ? "#D45D3A" : "#286173");
+      }
+    });
+    document.getElementById("spot-detail").innerHTML = `
+      <h2>${s.title} <span class="tag">${s.tag}</span></h2>
+      <p class="sub">${s.time}</p>
+      <p style="font-size:15px;">${s.desc}</p>
+    `;
+  }
+
+  document.querySelectorAll(".spot-chip, .map-node").forEach(el => {
+    el.addEventListener("click", () => selectSpot(el.dataset.spot));
+  });
+  selectSpot("shuishe");
+
+  // Checklist interactivity
+  const checkItems = document.querySelectorAll(".check-item");
+  const checkCount = document.getElementById("check-count");
+  checkItems.forEach(item => {
+    item.addEventListener("click", () => {
+      item.classList.toggle("checked");
+      const done = document.querySelectorAll(".check-item.checked").length;
+      checkCount.textContent = String(done);
+    });
+  });
+</script>
+</body>
+</html>
